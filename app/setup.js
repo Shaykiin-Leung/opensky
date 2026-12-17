@@ -11,6 +11,7 @@ const names = {
   ollama: "Ollama",
   studio: "MonstarX Studio",
   minicpm: "Local live",
+  venus: "Venus Live",
 };
 const descriptions = {
   chatgpt:
@@ -36,6 +37,8 @@ const descriptions = {
     "Load a vision model in MonstarX Studio, then refresh. Whisper handles spoken commands locally. No API key needed.",
   minicpm:
     "While listening, MiniCPM receives your mic and a screen image every second, even in silence. It writes temporary files on this computer. Replies are read-only. Type built-in commands to act.",
+  venus:
+    "While listening, your own cloud GPU (Realtime-Venus-Omni) receives your mic and a screen image every second, even in silence. Set OPENSKY_VENUS_URL before starting Opensky. Sessions close after 90 s idle and at 15 minutes to cap GPU cost. Spoken replies can trigger reviewed scroll/open/click actions.",
 };
 const localProviders = ["studio", "minicpm", "ollama"];
 let localSpeech = false;

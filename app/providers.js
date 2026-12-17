@@ -37,12 +37,12 @@ const variables = {
 function takeProviderEnvironment(env) {
   const settings = Object.create(null);
   const names = new Set(Object.values(variables));
-  for (const name of [...names, "OPENSKY_CUSTOM_BASE_URL", "OPENSKY_MODEL"]) {
+  for (const name of [...names, "OPENSKY_CUSTOM_BASE_URL", "OPENSKY_MODEL", "OPENSKY_VENUS_URL"]) {
     if (env[name] !== undefined) settings[name] = env[name];
   }
   // Windows names are case-insensitive. A spread copy of process.env isn't.
   for (const name of Object.keys(env)) {
-    if (names.has(name.toUpperCase()) || /_API_KEY$/i.test(name))
+    if (names.has(name.toUpperCase()) || /_API_KEY$/i.test(name) || name.toUpperCase() === "OPENSKY_VENUS_URL")
       delete env[name];
   }
   return settings;
@@ -50,6 +50,7 @@ function takeProviderEnvironment(env) {
 const liveModels = {
   gemini: ["gemini-4-live", "gemini-3.8-live"],
   routerlive: ["google/gemini-3.8-live"],
+  venus: ["Realtime-Venus-Omni"],
 };
 const defaults = {
   api: "gpt-realtime-2.1",
@@ -63,6 +64,7 @@ const defaults = {
   ollama: "qwen3-vl:2b-instruct",
   studio: "",
   minicpm: "MiniCPM-o 4.5",
+  venus: "Realtime-Venus-Omni",
   chatgpt: "",
 };
 
@@ -132,6 +134,7 @@ function validModel(id, model) {
   if (typeof model !== "string") return false;
   if (id === "studio") return studioId(model);
   if (id === "minicpm") return model === defaults.minicpm;
+  if (id === "venus") return model === defaults.venus;
   // A custom ID is sent as a JSON string. Gateways can use names like @org/model+vision.
   if (id === "custom")
     return !!model.trim() && /^[^\p{Cc}]{1,256}$/u.test(model);

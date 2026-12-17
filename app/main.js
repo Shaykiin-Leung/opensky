@@ -47,6 +47,7 @@ const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
 const MiniCPM = require("./minicpm");
+const Venus = require("./venus");
 const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
 const { DeepSeek, deepseekModels } = require("./deepseek");
 const {
@@ -984,6 +985,7 @@ function connect() {
     ollama: LocalVision,
     studio: LocalVision,
     minicpm: MiniCPM,
+    venus: Venus,
     openrouter: OpenRouter,
     trustedrouter: TrustedRouter,
     vercel: Vercel,
@@ -1003,6 +1005,7 @@ function connect() {
     provider: mode,
     model: modelSettings(config, providerEnv)[mode],
     ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
+    ...(mode === "venus" ? { venusUrl: providerEnv.OPENSKY_VENUS_URL } : {}),
     speed: config.speed,
     selected: (model) => ui("model", model),
     audioEnabled: !!config.routerAudio,
@@ -1182,6 +1185,8 @@ ipcMain.handle("voice", async (_, automatic = false) => {
             ? tr("Preparing OpenRouter…")
             : provider() === "minicpm"
               ? tr("Loading MiniCPM Live…")
+              : provider() === "venus"
+              ? tr("Waking Venus on your cloud GPU…")
               : tr("Checking local Whisper…"),
     );
     try {
